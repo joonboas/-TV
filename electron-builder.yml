@@ -1,0 +1,28 @@
+appId: com.globaltv.aggregator
+productName: 云视聚合
+copyright: Copyright © 2026 GlobalTV Open Desktop
+directories:
+  output: release
+files:
+  - dist/**/*
+  - electron/**/*
+  - package.json
+win:
+  target:
+    - target: nsis
+      arch:
+        - x64
+    - target: portable
+      arch:
+        - x64
+  artifactName: "GlobalTV-Live-${version}-${arch}.${ext}"
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: 云视聚合
+  language: "2052"
+portable:
+  artifactName: "GlobalTV-Live-Portable.exe"

@@ -1,0 +1,29 @@
+name: Build Windows EXE
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ main, master ]
+
+jobs:
+  build-windows:
+    runs-on: windows-latest
+    steps:
+      - name: 检出代码
+        uses: actions/checkout@v4
+      - name: 安装 Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: 安装依赖
+        run: npm install
+      - name: 构建前端界面
+        run: npm run build
+      - name: 打包 Windows .exe
+        run: npx electron-builder --win --x64
+      - name: 上传可执行文件产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: GlobalTV-Live-Windows-EXE
+          path: release/*.exe
+          retention-days: 30

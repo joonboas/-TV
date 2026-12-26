@@ -1,0 +1,8 @@
+{
+  "name": "Remix 云视聚合",
+  "description": "自动获取全球电视直播源、实时测速播放并支持一键导出 Windows .exe 桌面端打包工程的应用。",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
